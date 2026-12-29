@@ -5,9 +5,11 @@ const { taskRouter } = require("./routes/task.route");
 const cors = require("cors");
 const app = express();
 
+const origin = process.env.ORIGIN || "http://localhost:5173";
+
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: origin,
   }),
 );
 app.use(express.json());
